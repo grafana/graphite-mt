@@ -39,6 +39,9 @@ FROM ubuntu:26.04@sha256:a8417def3fc37c2d8cf513fe69ef871d415a45a27847779fae461c5
 ENV DEBIAN_FRONTEND=noninteractive
 ENV TZ=UTC
 
+# A new value on every build, so the upgrade below always runs instead of being restored from the layer cache.
+ARG APT_CACHE_BUST
+
 RUN apt-get update && \
     apt-get -y upgrade && \
     apt-get -y install python3 apache2 libcairo2 libffi8 libpython3.14 tzdata fontconfig && \

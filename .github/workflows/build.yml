@@ -10,6 +10,7 @@ on:
 
 env:
   PROD_REGISTRY: "us-docker.pkg.dev/grafanalabs-global/docker-graphite-mt-prod"
+  APT_CACHE_BUST: "${{ github.run_id }}-${{ github.run_attempt }}"
 
 jobs:
   build-push:
@@ -43,6 +44,8 @@ jobs:
           tags: |-
             ${{ env.DOCKER_TAG }}
           gar-image: "graphite-mt"
+          build-args: |-
+            APT_CACHE_BUST=${{ env.APT_CACHE_BUST }}
           context: "."
           file: "./Dockerfile"
           gar-environment: "prod"
